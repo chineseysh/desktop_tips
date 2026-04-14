@@ -8,3 +8,6 @@ config.json
 test_screenshots/
 TEST_REPORT*.md
 .claude/
+dist/
+build/
+*.spec
