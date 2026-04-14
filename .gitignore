@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.bak
+.venv/
+config.json
+test_screenshots/
+TEST_REPORT*.md
+.claude/
