@@ -11,7 +11,12 @@ from todo_window import TodoWindow
 def main():
     app = QApplication(sys.argv)
 
-    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "todos.db")
+    if getattr(sys, 'frozen', False):
+        # PyInstaller --onefile: 数据库放在 exe 同级目录
+        base_dir = os.path.dirname(sys.executable)
+    else:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+    db_path = os.path.join(base_dir, "todos.db")
     db = TodoDatabase(db_path)
 
     model = TaskTreeModel(db)
